@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-14
     steps:
       - name: Clone LvLeMe source
         run: git clone --depth 1 https://github.com/Amakurai/lvleme.git src
