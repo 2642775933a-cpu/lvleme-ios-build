@@ -1,0 +1,22 @@
+workflows:
+  ios-build:
+    name: LvLeMe iOS unsigned
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+    scripts:
+      - name: Clone source
+        script: git clone --depth 1 https://github.com/Amakurai/lvleme.git src
+      - name: Pub get
+        script: cd src/app && flutter pub get
+      - name: Build iOS unsigned
+        script: cd src/app && flutter build ios --release --no-codesign
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -R src/app/build/ios/iphoneos/Runner.app Payload/
+          zip -r lvleme-ios-unsigned.ipa Payload
+    artifacts:
+      - lvleme-ios-unsigned.ipa
